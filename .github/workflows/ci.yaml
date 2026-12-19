@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci-gate:
+    name: CI gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: actionlint
+        env:
+          VERSION: 1.7.12
+          SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          tarball="actionlint_${VERSION}_linux_amd64.tar.gz"
+          curl -fsSLO "https://github.com/rhysd/actionlint/releases/download/v$VERSION/$tarball"
+          echo "$SHA256  $tarball" | sha256sum -c -
+          tar -xzf "$tarball" actionlint
+          ./actionlint
+      - name: shellcheck
+        run: shellcheck release-notes/release-notes.sh test/run.sh
+      - name: release-notes.sh
+        run: sh test/run.sh
+      # The action as a workflow runs it: a section's notes in the file it names.
+      - id: notes
+        uses: ./release-notes
+        with:
+          tag: v1.1.0
+          changelog: test/CHANGELOG.md
+      - name: The action's notes file
+        env:
+          NOTES: ${{ steps.notes.outputs.notes-file }}
+        run: diff -u test/expected/v1.1.0.md "$NOTES"
