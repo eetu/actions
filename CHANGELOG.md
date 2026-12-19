@@ -6,6 +6,13 @@ Notable changes to eetu/actions. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-19
+
+### Added
+
+- **dependabot:** with a GitHub App's `app-client-id` and `app-private-key`, a GitHub Actions bump
+  merges itself too.
+
 ## [1.2.0] - 2026-12-19
 
 ### Fixed
@@ -31,7 +38,8 @@ Notable changes to eetu/actions. The format follows
   compare link (a prerelease without a section of its own gets its base version's), and with
   `create: true` the release itself.
 
-[Unreleased]: https://github.com/eetu/actions/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/eetu/actions/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/eetu/actions/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/eetu/actions/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/eetu/actions/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/eetu/actions/releases/tag/v1.0.0
