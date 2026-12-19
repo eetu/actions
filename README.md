@@ -104,11 +104,12 @@ check (it needs [yq](https://github.com/mikefarah/yq) 4).
 
 `renovate/default.json`, a preset with the same defaults for a repository Renovate updates:
 `config:recommended`, minor and patch updates grouped, and a release age of 7 days (14 for a
-major, 5 for a patch) before an update is proposed. Pin it to a tag, which Renovate then
+major, 5 for a patch) before an update is proposed; images from a registry that publishes no
+release times (GHCR, Quay, ECR) come without one. Pin it to a tag, which Renovate then
 keeps up to date:
 
 ```json
-{ "extends": ["github>eetu/actions//renovate/default#v1.1.0"] }
+{ "extends": ["github>eetu/actions//renovate/default#v1.2.0"] }
 ```
 
 ## License
