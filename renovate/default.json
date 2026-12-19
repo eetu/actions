@@ -11,6 +11,12 @@
     {
       "matchUpdateTypes": ["patch"],
       "minimumReleaseAge": "5 days"
+    },
+    {
+      "description": "GHCR, Quay and ECR publish no release times, so their image updates come without an age rather than never.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/**", "quay.io/**", "*.dkr.ecr.*.amazonaws.com/**"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     }
   ]
 }
