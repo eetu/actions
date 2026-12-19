@@ -5,12 +5,23 @@ description: >-
 inputs:
   automerge:
     description: >-
-      Turn on GitHub's auto-merge (squash) for a Dependabot pull request, unless it bumps
-      GitHub Actions: GITHUB_TOKEN can't merge a change to a workflow file. Needs auto-merge
-      allowed on the repository, `contents: write` and `pull-requests: write`.
+      Turn on GitHub's auto-merge (squash) for a Dependabot pull request. A GitHub Actions
+      bump changes a workflow file, which GITHUB_TOKEN can't merge, so it is left to a person
+      unless the app inputs are set. Needs auto-merge allowed on the repository,
+      `contents: write` and `pull-requests: write`.
     default: "true"
+  app-client-id:
+    description: >-
+      The client ID of a GitHub App with Contents, Pull requests and Workflows read and write,
+      installed on the repository. With `app-private-key`, the App turns on auto-merge, and a
+      GitHub Actions bump merges itself too. Pass them as Dependabot secrets: a workflow
+      Dependabot starts reads no other secrets.
+    default: ""
+  app-private-key:
+    description: The App's private key.
+    default: ""
   token:
-    description: The token that turns on auto-merge.
+    description: The token that turns on auto-merge when no App is set.
     default: ${{ github.token }}
 runs:
   using: composite
@@ -18,13 +29,26 @@ runs:
     - name: dependabot.yml groups every update and waits out its cooldown
       shell: bash
       run: bash "$GITHUB_ACTION_PATH/check.sh"
+    - name: The App's token
+      id: app
+      if: >-
+        inputs.automerge == 'true' && github.event_name == 'pull_request'
+        && github.actor == 'dependabot[bot]' && inputs.app-client-id != ''
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+      with:
+        client-id: ${{ inputs.app-client-id }}
+        private-key: ${{ inputs.app-private-key }}
+        permission-contents: write
+        permission-pull-requests: write
+        permission-workflows: write
     - name: Auto-merge a Dependabot pull request
       if: >-
         inputs.automerge == 'true' && github.event_name == 'pull_request'
         && github.actor == 'dependabot[bot]'
-        && !startsWith(github.head_ref, 'dependabot/github_actions')
+        && (steps.app.outputs.token != ''
+          || !startsWith(github.head_ref, 'dependabot/github_actions'))
       shell: bash
       env:
-        GH_TOKEN: ${{ inputs.token }}
+        GH_TOKEN: ${{ steps.app.outputs.token || inputs.token }}
         PR_URL: ${{ github.event.pull_request.html_url }}
       run: gh pr merge --auto --squash "$PR_URL"

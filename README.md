@@ -73,9 +73,13 @@ Dependabot pull request merge itself:
   `semver-minor-days: 7` and `semver-patch-days: 5` or more. docker, docker-compose and
   github-actions take `default-days` alone: the `semver-*` keys break their parsing.
 - A Dependabot pull request gets GitHub's auto-merge (squash), so it merges once the required
-  checks pass. A GitHub Actions bump doesn't: `GITHUB_TOKEN` can't merge a change to a
-  workflow file, so it's merged by hand after a look at the CI change. Auto-merge has to be
-  allowed on the repository (`gh api -X PATCH repos/<owner>/<repo> -F allow_auto_merge=true`).
+  checks pass. Auto-merge has to be allowed on the repository
+  (`gh api -X PATCH repos/<owner>/<repo> -F allow_auto_merge=true`).
+- A GitHub Actions bump changes a workflow file, which `GITHUB_TOKEN` can't merge. With a
+  GitHub App (Contents, Pull requests and Workflows read and write, installed on the
+  repository), the App turns on auto-merge and these merge themselves too. Its client ID and
+  private key go in the repository's **Dependabot** secrets, as a workflow Dependabot starts
+  reads no other secrets. Without them, an Actions bump is merged by hand.
 
 ```yaml
 name: Dependabot
@@ -94,7 +98,10 @@ jobs:
       - uses: actions/checkout@<sha> # v7.0.1
         with:
           persist-credentials: false
-      - uses: eetu/actions/dependabot@<sha> # v1.1.0
+      - uses: eetu/actions/dependabot@<sha> # v1.3.0
+        with:
+          app-client-id: ${{ secrets.AUTOMERGE_APP_CLIENT_ID }}
+          app-private-key: ${{ secrets.AUTOMERGE_APP_PRIVATE_KEY }}
 ```
 
 `automerge: false` keeps the check alone. On a machine, `dependabot/check.sh [file]` runs the
