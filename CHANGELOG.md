@@ -6,6 +6,16 @@ Notable changes to eetu/actions. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
+### Added
+
+- **dependabot:** holds `.github/dependabot.yml` to the house cooldowns and groups on every
+  pull request, and turns on auto-merge for a Dependabot pull request that doesn't bump
+  GitHub Actions.
+- **renovate:** `renovate/default.json`, a preset with the same cooldowns as release ages and
+  minor and patch updates grouped.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added
@@ -14,5 +24,6 @@ Notable changes to eetu/actions. The format follows
   compare link (a prerelease without a section of its own gets its base version's), and with
   `create: true` the release itself.
 
-[Unreleased]: https://github.com/eetu/actions/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/eetu/actions/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/eetu/actions/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/eetu/actions/releases/tag/v1.0.0

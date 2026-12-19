@@ -63,6 +63,54 @@ release already published can be rewritten from the changelog:
 release-notes.sh v1.0.1 | gh release edit v1.0.1 --notes-file -
 ```
 
+## dependabot
+
+On every pull request, holds `.github/dependabot.yml` to the house defaults, and lets a
+Dependabot pull request merge itself:
+
+- Every update waits out a cooldown of `default-days: 7` or more. A code ecosystem (npm,
+  cargo, pip, uv, terraform…) also has `groups` and `semver-major-days: 14`,
+  `semver-minor-days: 7` and `semver-patch-days: 5` or more. docker, docker-compose and
+  github-actions take `default-days` alone: the `semver-*` keys break their parsing.
+- A Dependabot pull request gets GitHub's auto-merge (squash), so it merges once the required
+  checks pass. A GitHub Actions bump doesn't: `GITHUB_TOKEN` can't merge a change to a
+  workflow file, so it's merged by hand after a look at the CI change. Auto-merge has to be
+  allowed on the repository (`gh api -X PATCH repos/<owner>/<repo> -F allow_auto_merge=true`).
+
+```yaml
+name: Dependabot
+
+on:
+  pull_request:
+
+jobs:
+  dependabot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@<sha> # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: eetu/actions/dependabot@<sha> # v1.1.0
+```
+
+`automerge: false` keeps the check alone. On a machine, `dependabot/check.sh [file]` runs the
+check (it needs [yq](https://github.com/mikefarah/yq) 4).
+
+## renovate
+
+`renovate/default.json`, a preset with the same defaults for a repository Renovate updates:
+`config:recommended`, minor and patch updates grouped, and a release age of 7 days (14 for a
+major, 5 for a patch) before an update is proposed. Pin it to a tag, which Renovate then
+keeps up to date:
+
+```json
+{ "extends": ["github>eetu/actions//renovate/default#v1.1.0"] }
+```
+
 ## License
 
 MIT

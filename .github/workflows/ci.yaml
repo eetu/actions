@@ -34,9 +34,16 @@ jobs:
           tar -xzf "$tarball" actionlint
           ./actionlint
       - name: shellcheck
-        run: shellcheck release-notes/release-notes.sh test/run.sh
+        run: shellcheck release-notes/release-notes.sh dependabot/check.sh test/*.sh
       - name: release-notes.sh
-        run: sh test/run.sh
+        run: sh test/release-notes.sh
+      - name: dependabot/check.sh
+        run: bash test/dependabot.sh
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: lts/*
+      - name: The Renovate preset
+        run: npx --yes --package renovate@45.43.5 -- renovate-config-validator --strict renovate/default.json
       # The action as a workflow runs it: a section's notes in the file it names.
       - id: notes
         uses: ./release-notes
