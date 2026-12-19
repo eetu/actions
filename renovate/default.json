@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "eetu's house defaults, as the Dependabot configs have them: a release waits out a cooldown before an update proposes it (7 days; 14 for a major, 5 for a patch), and minor and patch updates come grouped.",
+  "extends": ["config:recommended", "group:allNonMajor"],
+  "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["major"],
+      "minimumReleaseAge": "14 days"
+    },
+    {
+      "matchUpdateTypes": ["patch"],
+      "minimumReleaseAge": "5 days"
+    }
+  ]
+}
