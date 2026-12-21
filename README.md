@@ -120,7 +120,7 @@ release times (GHCR, Quay, ECR) come without a release age. Pin it to a tag, whi
 then keeps up to date:
 
 ```json
-{ "extends": ["github>eetu/actions//renovate/default#v1.2.0"] }
+{ "extends": ["github>eetu/actions//renovate/default#v1.4.0"] }
 ```
 
 ## License
