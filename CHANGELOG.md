@@ -10,7 +10,8 @@ Notable changes to eetu/actions. The format follows
 
 - **renovate:** updates come in the Dependabot groups, on Mondays: an ecosystem's minor and
   patch updates together, families and formatters in their own pull requests, and every GitHub
-  Actions update in one, majors included.
+  Actions update in one, majors included. New pull requests have no hourly limit, so a
+  repository that runs Renovate once on a Monday gets all of them, not 2.
 
 ## [1.3.0] - 2026-12-19
 
