@@ -110,10 +110,13 @@ check (it needs [yq](https://github.com/mikefarah/yq) 4).
 ## renovate
 
 `renovate/default.json`, a preset with the same defaults for a repository Renovate updates:
-`config:recommended`, minor and patch updates grouped, and a release age of 7 days (14 for a
-major, 5 for a patch) before an update is proposed; images from a registry that publishes no
-release times (GHCR, Quay, ECR) come without one. Pin it to a tag, which Renovate then
-keeps up to date:
+`config:recommended`, a release age of 7 days (14 for a major, 5 for a patch) before an update
+is proposed, and the Dependabot groups, opened on Mondays. An ecosystem's minor and patch
+updates come in one pull request; families that must move together (svelte, vite, test, axum,
+tokio, utoipa, opentelemetry) and an ecosystem's formatters each come in their own, majors
+included; every GitHub Actions update comes in one. Images from a registry that publishes no
+release times (GHCR, Quay, ECR) come without a release age. Pin it to a tag, which Renovate
+then keeps up to date:
 
 ```json
 { "extends": ["github>eetu/actions//renovate/default#v1.2.0"] }

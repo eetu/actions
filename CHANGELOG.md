@@ -6,6 +6,12 @@ Notable changes to eetu/actions. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **renovate:** updates come in the Dependabot groups, on Mondays: an ecosystem's minor and
+  patch updates together, families and formatters in their own pull requests, and every GitHub
+  Actions update in one, majors included.
+
 ## [1.3.0] - 2026-12-19
 
 ### Added
