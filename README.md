@@ -114,7 +114,8 @@ check (it needs [yq](https://github.com/mikefarah/yq) 4).
 is proposed, and the Dependabot groups, opened on Mondays. An ecosystem's minor and patch
 updates come in one pull request; families that must move together (svelte, vite, test, axum,
 tokio, utoipa, opentelemetry) and an ecosystem's formatters each come in their own, majors
-included; every GitHub Actions update comes in one. Images from a registry that publishes no
+included; every GitHub Actions update comes in one. New pull requests have no hourly limit,
+which would hold a repository that runs Renovate once on a Monday to 2 a week. Images from a registry that publishes no
 release times (GHCR, Quay, ECR) come without a release age. Pin it to a tag, which Renovate
 then keeps up to date:
 
