@@ -111,8 +111,8 @@ check (it needs [yq](https://github.com/mikefarah/yq) 4).
 
 `renovate/default.json`, a preset with the same defaults for a repository Renovate updates:
 `config:recommended`, a release age of 7 days (14 for a major, 5 for a patch) before an update
-is proposed, and the Dependabot groups, opened on Mondays. An ecosystem's minor and patch
-updates come in one pull request; families that must move together (svelte, vite, test, axum,
+is proposed, and the Dependabot groups, opened on Mondays. An ecosystem's patches and its minors
+from 1.0 on come in one pull request, while a major or a minor below 1.0 comes alone; families that must move together (svelte, vite, test, axum,
 tokio, utoipa, opentelemetry) and an ecosystem's formatters each come in their own, majors
 included; every GitHub Actions update comes in one. New pull requests have no hourly limit,
 which would hold a repository that runs Renovate once on a Monday to 2 a week. Images from a registry that publishes no
